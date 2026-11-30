@@ -4,6 +4,15 @@
 
 BinSight gives residents instant, city-specific bin decisions with step-by-step prep instructions — and gives municipal sustainability teams a live, exportable contamination & diversion audit ledger.
 
+- **Live Interactive App:** https://binsight.gilbertcv.com
+- **Demo Video (1080p HD):** https://youtu.be/KxrrCnkclBc
+
+### Screenshots
+
+| Split-Stream Waste Triage | HazMat Block & Rule-Engine Inspector | Municipal Facility Analytics |
+| :---: | :---: | :---: |
+| ![BinSight Split-Stream Triage](docs/images/01-split-stream-triage.png) | ![BinSight HazMat & Audit Inspector](docs/images/02-hazmat-and-audit-inspector.png) | ![BinSight Facility Analytics](docs/images/03-facility-analytics.png) |
+
 ---
 
 ## How It Works in 30 Seconds

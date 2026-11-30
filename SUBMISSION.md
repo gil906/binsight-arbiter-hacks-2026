@@ -2,6 +2,10 @@
 
 **Arbiter Hacks V1 — Theme Track: Waste Reduction, Sorting & Recycling**
 
+- **Live Interactive App:** https://binsight.gilbertcv.com
+- **Demo Video (1080p HD):** https://youtu.be/KxrrCnkclBc
+- **GitHub Repository:** https://github.com/gil906/binsight-arbiter-hacks-2026
+
 > Every fourth item dropped into a US residential recycling bin doesn't belong there — forcing Material Recovery Facilities (MRFs) to reject entire bales, charge municipalities $125–$175 per ton in contamination surcharges, and fight preventable lithium-battery fires. BinSight turns municipal recycling rules into instant, actionable sorting decisions for residents and exportable diversion analytics for cities.
 
 ---
