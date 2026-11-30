@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BinSight — AI Waste Sorting &amp; Contamination Triage</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">BS</div>
+        <div>
+          <div class="brand-title">BinSight</div>
+          <div class="brand-sub">Municipal Waste Triage &amp; MRF Diversion</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="nav-tab active" data-tab="triage" id="tab-triage">Sort &amp; Triage</button>
+        <button class="nav-tab" data-tab="dashboard" id="tab-dashboard">Facility Analytics</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="status-pill" id="active-muni-pill" title="Active municipal rulebook">
+          <span class="status-dot"></span>
+          <span id="active-muni-label">Seattle, WA</span>
+        </span>
+        <button class="icon-btn" id="theme-toggle" type="button" title="Switch light or dark theme" aria-label="Toggle theme">
+          Light
+        </button>
+        <button class="icon-btn" id="inspector-open-btn" type="button" title="Open Rule-Engine Audit Inspector" aria-label="Open Inspector Drawer">
+          •••
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Collapsible 3-Step Guided Flow -->
+    <section class="guide-banner" aria-label="Quick start guide">
+      <div class="guide-header">
+        <div class="guide-title">
+          <span>How BinSight prevents recycling contamination in 3 steps</span>
+        </div>
+        <button class="guide-toggle" id="guide-toggle-btn" type="button" aria-expanded="true">
+          Hide guide
+        </button>
+      </div>
+      <div class="guide-steps" id="guide-steps">
+        <div class="guide-step">
+          <span class="step-num">1</span>
+          <div class="step-text">
+            <strong>Pick City or ZIP</strong>
+            <span>Switch between Seattle, SF, Austin, NYC, or a custom local rulebook.</span>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">2</span>
+          <div class="step-text">
+            <strong>Snap, Type, or Tap an Item</strong>
+            <span>Test real wish-cycling traps like greasy pizza boxes, PLA cups, or lithium batteries.</span>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">3</span>
+          <div class="step-text">
+            <strong>Follow Prep &amp; Track Diversion</strong>
+            <span>Get instant bin splits, contamination risk scores, and exportable MRF audit logs.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: SORT & TRIAGE WORKSPACE -->
+    <section id="view-triage" class="workspace-grid">
+      <!-- Left Pane: Municipality + Item Input + Real-World Ambiguous Presets -->
+      <div class="panel">
+        <p class="section-label">1. Municipal Rulebook</p>
+        <div class="muni-pills" id="muni-pills" role="radiogroup" aria-label="Municipality selector"></div>
+        <div class="muni-note" id="muni-note">Loading municipal sorting rules...</div>
+
+        <!-- Custom ZIP / Rulebook Editor -->
+        <div class="custom-box hidden" id="custom-rulebook-box">
+          <div class="custom-grid">
+            <div class="field">
+              <label for="custom-zip">ZIP Code</label>
+              <input id="custom-zip" type="text" value="98004" maxlength="10" placeholder="e.g. 98004" />
+            </div>
+            <div class="field">
+              <label for="custom-name">Municipality Name</label>
+              <input id="custom-name" type="text" value="Bellevue Pilot" placeholder="City or Hauler" />
+            </div>
+          </div>
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <input type="checkbox" id="custom-compost" checked />
+              Curbside Compost
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="custom-pla" />
+              Accepts PLA Cups
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="custom-soiled" checked />
+              Soiled Paper Compost
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="custom-glass" checked />
+              Curbside Glass
+            </label>
+          </div>
+          <div class="custom-grid">
+            <div class="field">
+              <label for="custom-fee">MRF Contamination Fine ($/ton)</label>
+              <input id="custom-fee" type="number" min="0" max="1000" value="150" />
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end;">
+              <button class="primary-btn" id="apply-custom-btn" type="button" style="width:100%;">
+                Apply Custom Rulebook
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="section-label">2. Describe or Snap an Item</p>
+        <form id="triage-form" class="input-row">
+          <input
+            id="item-text-input"
+            class="text-input"
+            type="text"
+            placeholder="e.g. greasy pizza box, #7 PLA iced coffee cup, swollen battery..."
+            aria-label="Describe waste item"
+          />
+          <button class="primary-btn" type="submit" id="triage-submit-btn">Triage Item</button>
+        </form>
+
+        <div class="condition-row" aria-label="Condition modifiers">
+          <span style="font-size:11.5px;color:var(--text-soft);font-weight:600;">Condition:</span>
+          <button type="button" class="chip-btn" data-condition="">Auto</button>
+          <button type="button" class="chip-btn" data-condition="greasy">Greasy</button>
+          <button type="button" class="chip-btn" data-condition="dirty">Dirty / Residue</button>
+          <button type="button" class="chip-btn" data-condition="clean">Clean / Rinsed</button>
+          <button type="button" class="chip-btn" data-condition="swollen">Swollen / Damaged</button>
+        </div>
+
+        <label class="upload-zone" for="image-upload-input">
+          <span id="upload-status-text">Upload or snap a photo of a waste item (JPG, PNG, WebP)</span>
+          <strong style="color:var(--accent);white-space:nowrap;">Choose Photo</strong>
+          <input id="image-upload-input" type="file" accept="image/*" capture="environment" />
+        </label>
+
+        <p class="section-label">Real-World Ambiguous Items (One-Tap Triage)</p>
+        <div class="presets-grid" id="presets-grid"></div>
+        <button class="more-btn" id="toggle-more-presets" type="button">Show 4 more ambiguous items</button>
+      </div>
+
+      <!-- Right Pane: Instant Bin Decision + Prep Steps + Impact -->
+      <div class="panel" id="decision-panel" aria-live="polite">
+        <p class="section-label">3. Instant Bin Decision &amp; Contamination Triage</p>
+
+        <div class="decision-hero stream-split" id="decision-hero">
+          <div class="decision-meta">
+            <div class="bin-badge" id="decision-bin-badge">Split Stream</div>
+            <h2 class="decision-title" id="decision-item-name">Greasy Pizza Box</h2>
+            <p class="decision-headline" id="decision-headline">Loading triage result...</p>
+          </div>
+
+          <div class="gauge-wrap" title="Contamination Risk Score (0-100)">
+            <svg class="gauge-svg" viewBox="0 0 80 80">
+              <circle class="gauge-track" cx="40" cy="40" r="32"></circle>
+              <circle
+                class="gauge-fill"
+                id="risk-gauge-fill"
+                cx="40"
+                cy="40"
+                r="32"
+                stroke-dasharray="201.06"
+                stroke-dashoffset="201.06"
+              ></circle>
+            </svg>
+            <div class="gauge-center">
+              <span class="gauge-score" id="risk-score-val">0</span>
+              <span class="gauge-label" id="risk-level-val">RISK</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="split-section" class="view-hidden">
+          <p class="section-label">Part-by-Part Bin Split (Hover to highlight prep steps)</p>
+          <div class="split-grid" id="split-grid"></div>
+        </div>
+
+        <p class="section-label">Required Prep Steps</p>
+        <div class="prep-list" id="prep-list"></div>
+
+        <div class="info-cards">
+          <div class="info-card">
+            <h4>Why This Rule Applies</h4>
+            <p id="decision-why"></p>
+          </div>
+          <div class="info-card">
+            <h4>Inside the MRF Facility</h4>
+            <p id="decision-mrf"></p>
+          </div>
+        </div>
+
+        <div class="impact-strip">
+          <div class="impact-metric">
+            <div class="impact-val" id="impact-diverted">0.00 lbs</div>
+            <div class="impact-lbl">Diverted Mass</div>
+          </div>
+          <div class="impact-metric">
+            <div class="impact-val" id="impact-cost">$0.00</div>
+            <div class="impact-lbl">Avoided MRF Fine</div>
+          </div>
+          <div class="impact-metric">
+            <div class="impact-val" id="impact-co2">0.00 kg</div>
+            <div class="impact-lbl">CO2e Saved</div>
+          </div>
+        </div>
+
+        <div class="decision-footer">
+          <span class="trap-tag" id="wish-trap-badge"></span>
+          <button class="icon-btn" id="open-audit-from-card" type="button">
+            Rule-Engine Audit Trace →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FACILITY CONTAMINATION & DIVERSION ANALYTICS -->
+    <section id="view-dashboard" class="view-hidden">
+      <div class="dash-toolbar">
+        <div>
+          <h2 style="margin:0;font-size:19px;font-weight:800;">Facility Contamination &amp; Diversion Analytics</h2>
+          <span style="font-size:12.5px;color:var(--text-muted);">
+            Live municipal diversion ledger, avoided MRF surcharges, and top resident confusion traps.
+          </span>
+        </div>
+        <div class="dash-actions">
+          <select id="dash-muni-filter" class="select-input" aria-label="Filter analytics by municipality">
+            <option value="all">All Municipalities</option>
+          </select>
+          <a class="icon-btn" id="export-csv-btn" href="/api/analytics/export.csv" download>
+            Export CSV
+          </a>
+          <a class="icon-btn" id="export-json-btn" href="/api/analytics/export.json" download>
+            Export JSON
+          </a>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Diverted Weight</div>
+          <div class="kpi-value" id="kpi-diverted">0.0 lbs</div>
+          <div class="kpi-sub" id="kpi-diversion-rate">0% diversion rate</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avoided MRF Contamination Fines</div>
+          <div class="kpi-value" id="kpi-fines">$0.00</div>
+          <div class="kpi-sub" id="kpi-interceptions">0 high-risk traps intercepted</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">CO2e Emissions Avoided</div>
+          <div class="kpi-value" id="kpi-co2">0.0 kg</div>
+          <div class="kpi-sub">EPA WARM diversion factors</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Est. Contamination Drop</div>
+          <div class="kpi-value" id="kpi-drop">0.0%</div>
+          <div class="kpi-sub">vs. 25% US residential baseline</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <p class="section-label">Top Resident Confusion Items (Wish-Cycling Traps)</p>
+          <div class="table-wrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Count</th>
+                  <th>Avg Risk</th>
+                  <th>Avoided Fines</th>
+                  <th>Stream</th>
+                </tr>
+              </thead>
+              <tbody id="confusion-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <p class="section-label">Disposal Stream Breakdown</p>
+          <div class="bar-list" id="stream-bars"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Rule-Engine Audit Inspector Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="inspector-drawer" id="inspector-drawer" aria-label="Rule-Engine Audit Inspector">
+    <div class="drawer-head">
+      <h3>Rule-Engine Audit Inspector</h3>
+      <button class="icon-btn" id="inspector-close-btn" type="button">Close</button>
+    </div>
+    <div class="drawer-body" id="inspector-body">
+      <p style="font-size:13px;color:var(--text-muted);margin:0;">
+        Triage an item to inspect its municipal rulebook overrides, detected resin/material signals, and latency.
+      </p>
+    </div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

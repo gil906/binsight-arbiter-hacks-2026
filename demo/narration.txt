@@ -1,0 +1,19 @@
+Every fourth item Americans drop into a recycling bin doesn't actually belong there. That twenty-five percent contamination rate ruins clean paper and plastic bales, costs cities up to one hundred seventy-five dollars per ton in contamination fees, and sparks hundreds of lithium battery fires inside recycling facilities every year.
+
+We built BinSight to solve waste contamination right at the bin, while giving municipal sustainability teams real data on what residents get wrong most.
+
+Let me walk you through how it works in thirty seconds.
+
+First, you pick your city or enter a custom ZIP rulebook. Here we're starting in Seattle, and we also support San Francisco, Austin, New York City, or any local hauler's custom rules.
+
+Next, you snap a photo, type an item, or tap one of the real-world wish-cycling traps that confuse everyone. Let's tap Greasy Pizza Box. Instead of a misleading yes or no, BinSight immediately gives a Split Stream decision with a seventy-eight out of one hundred contamination risk score. Hovering over the clean top lid highlights step one: tear it off and recycle it. Hovering over the greasy bottom highlights step two: compost it in Seattle so oil doesn't ruin paper mill pulp.
+
+Now watch what happens with a Compostable PLA iced coffee cup. In Seattle, industrial composting accepts number seven PLA, so BinSight routes it to the green compost bin and warns you never to recycle it. Now I'll switch the municipality to Austin, Texas. Instantly, the exact same cup flips to Trash, because Austin's local composting facilities cannot break down PLA bioplastics.
+
+And if someone tests a swollen lithium-ion battery, BinSight triggers a ninety-eight critical fire-hazard block across every city, with step-by-step terminal taping and certified HazMat drop-off instructions.
+
+If you want to verify the exact logic, click the inspector button in the top right to view the rule-engine audit trace, including the fired agency rule IDs, resin code, and sub-millisecond latency.
+
+Finally, let's switch to the Facility Analytics tab. Every sorted item updates the live municipal diversion ledger: diverted pounds, avoided MRF contamination fines, CO2e emissions saved using EPA WARM factors, and a ranked table of top resident confusion traps. With one click, city waste managers can export an audit-ready CSV or JSON report.
+
+BinSight is lightweight, container-ready, and built to turn wish-cycling into measurable diversion from day one.
